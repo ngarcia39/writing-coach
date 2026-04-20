@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NYS Grade 4 Extended Response Practice Coach</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f0f4ff;
+      --card: #ffffff;
+      --border: #dde3f0;
+      --text: #1e2a45;
+      --muted: #7a85a3;
+      --blue: #3b6ef8;
+      --blue-light: #e8eeff;
+      --green: #0d7a4e;
+      --green-bg: #d4f5e7;
+      --yellow: #8a5c00;
+      --yellow-bg: #fff3cc;
+      --red: #b91c1c;
+      --red-bg: #fee2e2;
+      --purple: #6d28d9;
+      --purple-bg: #ede9fe;
+      --radius: 16px;
+      --shadow: 0 2px 12px rgba(59,110,248,0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    .header {
+      background: linear-gradient(135deg, #3b6ef8 0%, #6d28d9 100%);
+      color: white;
+      padding: 28px 24px 24px;
+      text-align: center;
+    }
+    .header h1 { font-size: clamp(20px, 4vw, 28px); font-weight: 900; letter-spacing: -0.5px; margin-bottom: 6px; }
+    .header p { font-size: 14px; opacity: 0.85; max-width: 560px; margin: 0 auto 4px; }
+    .header .texts { display: inline-flex; gap: 10px; margin-top: 10px; flex-wrap: wrap; justify-content: center; }
+    .text-badge { background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.35); border-radius: 999px; padding: 4px 14px; font-size: 13px; font-weight: 700; }
+    .privacy-note { background: rgba(255,255,255,0.15); border-radius: 10px; padding: 8px 14px; font-size: 12px; margin-top: 12px; display: inline-block; }
+    .wrap { max-width: 1060px; margin: 0 auto; padding: 24px 16px 40px; }
+    .tabs { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+    .tab-btn { font-family: 'Nunito', sans-serif; font-size: 15px; font-weight: 800; padding: 12px 22px; border-radius: 12px; border: 2px solid var(--border); background: white; cursor: pointer; color: var(--muted); transition: all 0.2s; }
+    .tab-btn.active { background: var(--blue); border-color: var(--blue); color: white; box-shadow: 0 4px 14px rgba(59,110,248,0.3); }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+    .grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 18px; }
+    @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); }
+    .card h2 { font-size: 19px; font-weight: 900; margin-bottom: 14px; color: var(--text); }
+    label { display: block; font-size: 14px; font-weight: 800; color: var(--text); margin: 14px 0 5px; }
+    textarea { width: 100%; border: 2px solid var(--border); border-radius: 12px; padding: 12px 14px; font-family: 'Nunito', sans-serif; font-size: 15px; color: var(--text); resize: vertical; min-height: 90px; transition: border-color 0.2s; background: #fafbff; }
+    textarea:focus { outline: none; border-color: var(--blue); background: white; }
+    textarea.big { min-height: 300px; }
+    textarea::placeholder { color: #aab2cb; font-style: italic; }
+    .btn-row { margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap; }
+    button { font-family: 'Nunito', sans-serif; font-size: 15px; font-weight: 800; padding: 12px 20px; border-radius: 12px; border: none; cursor: pointer; transition: all 0.2s; }
+    .btn-primary { background: var(--blue); color: white; box-shadow: 0 4px 12px rgba(59,110,248,0.3); }
+    .btn-primary:hover { background: #2a5ce8; transform: translateY(-1px); }
+    .btn-primary:disabled { background: #a0aec0; box-shadow: none; cursor: not-allowed; transform: none; }
+    .btn-secondary { background: #eef0f7; color: var(--text); }
+    .btn-secondary:hover { background: #e2e6f3; }
+    .btn-tryagain { background: var(--green-bg); color: var(--green); border: 2px solid #a7f0cc; }
+    .btn-tryagain:hover { background: #c0eed9; }
+    .feedback-placeholder { border: 2px dashed var(--border); border-radius: 14px; padding: 24px; text-align: center; color: var(--muted); font-size: 14px; }
+    .feedback-placeholder .emoji { font-size: 32px; margin-bottom: 8px; }
+    .score-summary { border-radius: 14px; padding: 18px; margin-bottom: 14px; }
+    .score-summary.strong { background: var(--green-bg); border: 2px solid #a7f0cc; }
+    .score-summary.middle { background: var(--yellow-bg); border: 2px solid #fcd34d; }
+    .score-summary.low { background: var(--red-bg); border: 2px solid #fca5a5; }
+    .score-num { font-size: 40px; font-weight: 900; line-height: 1; margin: 4px 0 6px; }
+    .score-label { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; opacity: 0.75; margin-bottom: 2px; }
+    .score-msg { font-size: 15px; font-weight: 700; margin-top: 6px; }
+    .cat-box { border: 1.5px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 10px; background: #fafbff; }
+    .cat-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .cat-name { font-size: 14px; font-weight: 800; }
+    .cat-score-dots { display: flex; gap: 5px; }
+    .dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--border); background: white; }
+    .dot.filled-green { background: #22c55e; border-color: #16a34a; }
+    .dot.filled-yellow { background: #f59e0b; border-color: #d97706; }
+    .dot.filled-red { background: #ef4444; border-color: #dc2626; }
+    .cat-feedback { font-size: 14px; line-height: 1.55; color: var(--text); }
+    .cat-tip { margin-top: 8px; font-size: 13px; font-weight: 700; color: var(--blue); background: var(--blue-light); border-radius: 8px; padding: 8px 10px; }
+    .cat-tip::before { content: "✏️ Try this: "; }
+    .rubric-ref { background: var(--purple-bg); border: 1.5px solid #c4b5fd; border-radius: 14px; padding: 16px; margin-bottom: 16px; }
+    .rubric-ref h3 { font-size: 14px; font-weight: 800; color: var(--purple); margin-bottom: 10px; }
+    .rubric-row { display: flex; gap: 8px; margin-bottom: 6px; align-items: flex-start; font-size: 13px; }
+    .rubric-cat { font-weight: 800; min-width: 130px; color: var(--purple); }
+    .loading { display: flex; align-items: center; gap: 12px; padding: 20px; font-weight: 700; color: var(--blue); font-size: 15px; }
+    .spinner { width: 24px; height: 24px; border: 3px solid var(--blue-light); border-top-color: var(--blue); border-radius: 50%; animation: spin 0.8s linear infinite; flex-shrink: 0; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .attempt-badge { display: inline-flex; align-items: center; gap: 6px; background: var(--purple-bg); border: 1.5px solid #c4b5fd; border-radius: 999px; padding: 4px 12px; font-size: 13px; font-weight: 800; color: var(--purple); margin-bottom: 10px; }
+    .celebration { background: linear-gradient(135deg, #d4f5e7, #e8eeff); border: 2px solid #a7f0cc; border-radius: 14px; padding: 20px; text-align: center; margin-bottom: 14px; }
+    .celebration .big-emoji { font-size: 48px; margin-bottom: 8px; }
+    .celebration h3 { font-size: 20px; font-weight: 900; color: var(--green); margin-bottom: 6px; }
+    .celebration p { font-size: 14px; color: var(--text); }
+    .small-note { font-size: 12px; color: var(--muted); margin-top: 10px; font-style: italic; }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <h1>📝 NYS Grade 4 Extended Response Practice Coach</h1>
+  <p>Practice writing about how inventors showed creativity and problem-solving!</p>
+  <div class="texts">
+    <span class="text-badge">📖 A Sweet Invention</span>
+    <span class="text-badge">📖 Inventing Bubble Gum</span>
+  </div>
+  <div class="privacy-note">🔒 Do not include your name, school, or any personal information in your writing.</div>
+</div>
+
+<div class="wrap">
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab('outlineTab', this)">📋 Outline Check</button>
+    <button class="tab-btn" onclick="showTab('responseTab', this)">✍️ Full Response Check</button>
+  </div>
+
+  <!-- OUTLINE TAB -->
+  <div id="outlineTab" class="tab-pane active">
+    <div class="grid">
+      <div class="card">
+        <h2>📋 Plan Your Writing</h2>
+        <div class="rubric-ref">
+          <h3>📌 NYS Rubric Reminder (3 categories, 0–3 each)</h3>
+          <div class="rubric-row"><span class="rubric-cat">Content & Analysis</span> Answer the question with ideas from both texts</div>
+          <div class="rubric-row"><span class="rubric-cat">Command of Evidence</span> Use accurate details from both stories</div>
+          <div class="rubric-row"><span class="rubric-cat">Organization & Style</span> Clear intro, body, conclusion with transitions</div>
+        </div>
+        <label for="intro">🎯 Introduction / Claim</label>
+        <textarea id="intro" placeholder="Write your main idea here. Try starting with: 'In both A Sweet Invention and Inventing Bubble Gum, the inventors showed...'"></textarea>
+        <label for="body1">📖 Notes for one story</label>
+        <textarea id="body1" placeholder="Add ideas from one text. Try: 'In A Sweet Invention, the inventor... For example, the text says...'"></textarea>
+        <label for="body2">📖 Notes for the other story</label>
+        <textarea id="body2" placeholder="Add ideas from the other text. Try: 'In Inventing Bubble Gum, the inventor... This shows... because...'"></textarea>
+        <label for="conclusion">🏁 Conclusion</label>
+        <textarea id="conclusion" placeholder="Wrap up your thinking. Try: 'Overall, both stories show that inventors...'"></textarea>
+        <div class="btn-row">
+          <button class="btn-primary" onclick="checkOutline()" id="outlineBtn">Check My Outline ✨</button>
+          <button class="btn-secondary" onclick="loadOutlineExample()">Show Example</button>
+          <button class="btn-secondary" onclick="clearOutline()">Clear</button>
+        </div>
+        <p class="small-note">No names or personal info please!</p>
+      </div>
+      <div class="card">
+        <h2>💬 Outline Feedback</h2>
+        <div id="outlineFeedback">
+          <div class="feedback-placeholder">
+            <div class="emoji">✏️</div>
+            <p>Fill in your outline, then click <strong>Check My Outline</strong> to get feedback!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESPONSE TAB -->
+  <div id="responseTab" class="tab-pane">
+    <div class="grid">
+      <div class="card">
+        <h2>✍️ Write Your Full Response</h2>
+        <div class="rubric-ref">
+          <h3>📌 NYS Rubric Reminder (3 categories, 0–3 each)</h3>
+          <div class="rubric-row"><span class="rubric-cat">Content & Analysis</span> Answer the question with ideas from both texts</div>
+          <div class="rubric-row"><span class="rubric-cat">Command of Evidence</span> Use accurate details from both stories</div>
+          <div class="rubric-row"><span class="rubric-cat">Organization & Style</span> Clear intro, body, conclusion with transitions</div>
+        </div>
+        <label for="fullResponse">Your Full Response</label>
+        <textarea id="fullResponse" class="big" placeholder="Write your full extended response here. Remember:
+• Start with a strong main idea (claim)
+• Use details from BOTH stories as evidence
+• Explain why your evidence matters
+• Use transition words like 'first,' 'also,' 'in addition'
+• End with a conclusion that restates your main idea
+
+Do NOT include your name or any personal information!"></textarea>
+        <div class="btn-row">
+          <button class="btn-primary" onclick="checkResponse()" id="responseBtn">Check My Response ✨</button>
+          <button class="btn-secondary" onclick="loadResponseExample()">Show Example</button>
+          <button class="btn-secondary" onclick="clearResponse()">Clear</button>
+        </div>
+        <p class="small-note">No names or personal info please!</p>
+      </div>
+      <div class="card">
+        <h2>💬 Response Feedback</h2>
+        <div id="responseFeedback">
+          <div class="feedback-placeholder">
+            <div class="emoji">🌟</div>
+            <p>Write your full response, then click <strong>Check My Response</strong> to get detailed feedback!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  let outlineAttempts  = 0;
+  let responseAttempts = 0;
+
+  function showTab(id, btn) {
+    document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  function anonymize(text) {
+    return text
+      .replace(/\bmy name is \w+/gi, 'my name is [WRITER]')
+      .replace(/\bI am \w+\b(?! a | an | the | going | trying | using | writing)/g, 'I am [WRITER]')
+      .replace(/\bI'm \w+\b(?! a | an | the | going | trying | using | writing)/g, "I'm [WRITER]");
+  }
+
+  function dotClass(score, max) {
+    if (score === max) return 'filled-green';
+    if (score >= max / 2) return 'filled-yellow';
+    return 'filled-red';
+  }
+
+  function renderDots(score, max) {
+    let html = '';
+    for (let i = 0; i < max; i++) {
+      html += `<div class="dot ${i < score ? dotClass(score, max) : ''}"></div>`;
+    }
+    return html;
+  }
+
+  function summaryClass(score, max) {
+    const pct = score / max;
+    if (pct >= 0.75) return 'strong';
+    if (pct >= 0.45) return 'middle';
+    return 'low';
+  }
+
+  async function callClaude(prompt) {
+    const res = await fetch("/api/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ prompt })
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || "API error");
+    return data.text;
+  }
+
+  function parseJSON(text) {
+    const clean = text.replace(/```json|```/g, '').trim();
+    return JSON.parse(clean);
+  }
+
+  async function checkOutline() {
+    const intro      = document.getElementById('intro').value.trim();
+    const body1      = document.getElementById('body1').value.trim();
+    const body2      = document.getElementById('body2').value.trim();
+    const conclusion = document.getElementById('conclusion').value.trim();
+
+    if (!intro && !body1 && !body2 && !conclusion) {
+      alert("Please write something in your outline first!");
+      return;
+    }
+
+    outlineAttempts++;
+    const btn = document.getElementById('outlineBtn');
+    btn.disabled = true;
+    document.getElementById('outlineFeedback').innerHTML =
+      `<div class="loading"><div class="spinner"></div> Reading your outline... hang tight! 🤔</div>`;
+
+    const outlineText = `
+Introduction/Claim: ${anonymize(intro) || "(empty)"}
+Body paragraph 1: ${anonymize(body1) || "(empty)"}
+Body paragraph 2: ${anonymize(body2) || "(empty)"}
+Conclusion: ${anonymize(conclusion) || "(empty)"}`.trim();
+
+    const prompt = `You are a helpful writing coach for 4th grade students in New York State. A student has written an outline for an extended response about how inventors in two stories — "A Sweet Invention" and "Inventing Bubble Gum" — showed creativity and problem-solving.
+
+The NYS Grade 4 rubric has 3 categories scored 0-3 each:
+1. Content & Analysis: Does the outline show understanding of the question and both texts?
+2. Command of Evidence: Are there plans to use specific details/evidence from both stories?
+3. Organization & Style: Is there a clear intro, body, and conclusion plan with logical flow?
+
+Here is the student's outline:
+${outlineText}
+
+Respond ONLY with valid JSON in this exact format (no markdown, no extra text):
+{
+  "total": <number 0-9>,
+  "summary": "<one encouraging sentence about overall progress>",
+  "categories": [
+    {
+      "name": "Content & Analysis",
+      "score": <0-3>,
+      "feedback": "<2 sentences of friendly feedback at Grade 4 reading level>",
+      "tip": "<one specific actionable suggestion to improve>"
+    },
+    {
+      "name": "Command of Evidence",
+      "score": <0-3>,
+      "feedback": "<2 sentences of friendly feedback at Grade 4 reading level>",
+      "tip": "<one specific actionable suggestion to improve>"
+    },
+    {
+      "name": "Organization & Style",
+      "score": <0-3>,
+      "feedback": "<2 sentences of friendly feedback at Grade 4 reading level>",
+      "tip": "<one specific actionable suggestion to improve>"
+    }
+  ],
+  "readyToDraft": <true if total >= 7, false otherwise>
+}`;
+
+    try {
+      const raw = await callClaude(prompt);
+      const result = parseJSON(raw);
+      renderOutlineFeedback(result);
+    } catch (e) {
+      document.getElementById('outlineFeedback').innerHTML =
+        `<div class="score-summary low"><p>Oops! Something went wrong. Please try again in a moment.</p><p style="font-size:12px;margin-top:6px;opacity:0.7">${e.message}</p></div>`;
+    }
+    btn.disabled = false;
+  }
+
+  function renderOutlineFeedback(result) {
+    const cls = summaryClass(result.total, 9);
+    const allStrong = result.total >= 8;
+    let html = '';
+    if (outlineAttempts > 1) html += `<div class="attempt-badge">🔄 Attempt #${outlineAttempts}</div>`;
+    if (allStrong) {
+      html += `<div class="celebration"><div class="big-emoji">🎉</div><h3>Amazing outline!</h3><p>You're ready to write your full response. Head to the <strong>Full Response Check</strong> tab!</p></div>`;
+    } else {
+      html += `<div class="score-summary ${cls}"><div class="score-label">Outline Score</div><div class="score-num">${result.total} / 9</div><div class="score-msg">${result.summary}</div></div>`;
+    }
+    result.categories.forEach(cat => {
+      html += `<div class="cat-box"><div class="cat-header"><span class="cat-name">${cat.name}</span><div class="cat-score-dots">${renderDots(cat.score, 3)}</div></div><div class="cat-feedback">${cat.feedback}</div>${cat.score < 3 ? `<div class="cat-tip">${cat.tip}</div>` : ''}</div>`;
+    });
+    if (!allStrong) html += `<button class="btn-tryagain" onclick="focusOutline()" style="width:100%;margin-top:4px;">✏️ Revise & Try Again</button>`;
+    document.getElementById('outlineFeedback').innerHTML = html;
+  }
+
+  function focusOutline() {
+    document.getElementById('intro').focus();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  async function checkResponse() {
+    const text = document.getElementById('fullResponse').value.trim();
+    if (text.length < 50) {
+      alert("Please write more before checking — aim for at least 4 paragraphs!");
+      return;
+    }
+
+    responseAttempts++;
+    const btn = document.getElementById('responseBtn');
+    btn.disabled = true;
+    document.getElementById('responseFeedback').innerHTML =
+      `<div class="loading"><div class="spinner"></div> Reading your response carefully... 📖</div>`;
+
+    const prompt = `You are a helpful writing coach for 4th grade students in New York State. A student has written an extended response about how inventors in two stories — "A Sweet Invention" and "Inventing Bubble Gum" — showed creativity and problem-solving.
+
+The NYS Grade 4 rubric has 3 categories scored 0-3 each:
+1. Content & Analysis (0-3): Does the response clearly answer the question? Does it address BOTH texts with relevant ideas?
+2. Command of Evidence (0-3): Does the response use specific, accurate details from BOTH texts to support the main idea?
+3. Organization & Style (0-3): Is there a clear introduction with a claim, organized body paragraphs, transitions, and a conclusion?
+
+Here is the student's response:
+${anonymize(text)}
+
+This is attempt number ${responseAttempts}. Be encouraging and age-appropriate (Grade 4 level language).
+
+Respond ONLY with valid JSON in this exact format (no markdown, no extra text):
+{
+  "total": <number 0-9>,
+  "summary": "<one warm encouraging sentence about their overall work>",
+  "categories": [
+    {
+      "name": "Content & Analysis",
+      "score": <0-3>,
+      "feedback": "<2 sentences of friendly, specific feedback at Grade 4 reading level>",
+      "tip": "<one concrete, specific thing to add or change to improve this score>"
+    },
+    {
+      "name": "Command of Evidence",
+      "score": <0-3>,
+      "feedback": "<2 sentences of friendly, specific feedback at Grade 4 reading level>",
+      "tip": "<one concrete, specific thing to add or change to improve this score>"
+    },
+    {
+      "name": "Organization & Style",
+      "score": <0-3>,
+      "feedback": "<2 sentences of friendly, specific feedback at Grade 4 reading level>",
+      "tip": "<one concrete, specific thing to add or change to improve this score>"
+    }
+  ],
+  "strongCategories": [<list category names that scored 3>],
+  "celebration": <true if total >= 8, false otherwise>
+}`;
+
+    try {
+      const raw = await callClaude(prompt);
+      const result = parseJSON(raw);
+      renderResponseFeedback(result);
+    } catch (e) {
+      document.getElementById('responseFeedback').innerHTML =
+        `<div class="score-summary low"><p>Oops! Something went wrong. Please try again in a moment.</p><p style="font-size:12px;margin-top:6px;opacity:0.7">${e.message}</p></div>`;
+    }
+    btn.disabled = false;
+  }
+
+  function renderResponseFeedback(result) {
+    const cls = summaryClass(result.total, 9);
+    const allStrong = result.celebration;
+    let html = '';
+    if (responseAttempts > 1) html += `<div class="attempt-badge">🔄 Attempt #${responseAttempts}</div>`;
+    if (allStrong) {
+      html += `<div class="celebration"><div class="big-emoji">🌟</div><h3>Outstanding work!</h3><p>You've written a strong extended response! You showed great thinking, used evidence from both texts, and organized your ideas clearly. Be proud of this work!</p></div>`;
+    } else {
+      html += `<div class="score-summary ${cls}"><div class="score-label">Practice Score</div><div class="score-num">${result.total} / 9</div><div class="score-msg">${result.summary}</div></div>`;
+    }
+    result.categories.forEach(cat => {
+      const isStrong = result.strongCategories && result.strongCategories.includes(cat.name);
+      html += `<div class="cat-box"><div class="cat-header"><span class="cat-name">${isStrong ? '✅ ' : ''}${cat.name}</span><div class="cat-score-dots">${renderDots(cat.score, 3)}</div></div><div class="cat-feedback">${cat.feedback}</div>${!isStrong ? `<div class="cat-tip">${cat.tip}</div>` : ''}</div>`;
+    });
+    if (!allStrong) {
+      const remaining = result.categories.filter(c => c.score < 3).map(c => c.name);
+      html += `<div style="margin-top:10px;padding:12px;background:var(--blue-light);border-radius:12px;font-size:13px;font-weight:700;color:var(--blue);">💡 Still working on: ${remaining.join(' · ')}</div><button class="btn-tryagain" onclick="focusResponse()" style="width:100%;margin-top:10px;">✏️ Revise & Try Again</button>`;
+    }
+    document.getElementById('responseFeedback').innerHTML = html;
+  }
+
+  function focusResponse() {
+    document.getElementById('fullResponse').focus();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function loadOutlineExample() {
+    document.getElementById('intro').value = "In both A Sweet Invention and Inventing Bubble Gum, the inventors used creativity and problem-solving to create new treats.";
+    document.getElementById('body1').value = "In A Sweet Invention, the inventor tried many different ideas before finding one that worked. For example, the text shows the inventor kept experimenting and did not give up.";
+    document.getElementById('body2').value = "In Inventing Bubble Gum, the inventor kept testing gum until it could stretch and make bubbles. This shows problem-solving because he did not give up even when his first ideas failed.";
+    document.getElementById('conclusion').value = "Overall, both stories show that inventors use creativity and hard work to create new things that people enjoy.";
+  }
+
+  function loadResponseExample() {
+    document.getElementById('fullResponse').value =
+`In both A Sweet Invention and Inventing Bubble Gum, the inventors showed creativity and problem-solving to make something new. Both texts teach us that inventors have to keep trying even when things are hard.
+
+In A Sweet Invention, the inventor worked hard to create a new kind of treat. The inventor kept trying new ideas and experiments. This shows creativity because the inventor did not just copy someone else — the inventor kept working toward something original and new.
+
+In Inventing Bubble Gum, the inventor also kept trying until the gum worked the right way. He wanted gum that could stretch and make bubbles. This shows problem-solving because he tested many ideas until he found one that worked. The text says he did not give up, and that is what made his invention a success.
+
+Overall, both stories show that inventors need patience, creativity, and problem-solving skills. Even though the two treats were very different, both inventors used smart ideas and hard work to create something that people enjoyed.`;
+    checkResponse();
+  }
+
+  function clearOutline() {
+    ["intro","body1","body2","conclusion"].forEach(id => document.getElementById(id).value = "");
+    outlineAttempts = 0;
+    document.getElementById('outlineFeedback').innerHTML = `<div class="feedback-placeholder"><div class="emoji">✏️</div><p>Fill in your outline, then click <strong>Check My Outline</strong> to get feedback!</p></div>`;
+  }
+
+  function clearResponse() {
+    document.getElementById('fullResponse').value = "";
+    responseAttempts = 0;
+    document.getElementById('responseFeedback').innerHTML = `<div class="feedback-placeholder"><div class="emoji">🌟</div><p>Write your full response, then click <strong>Check My Response</strong> to get detailed feedback!</p></div>`;
+  }
+</script>
+</body>
+</html>
