@@ -238,7 +238,7 @@ Do NOT include your name or any personal information!"></textarea>
   }
 
   async function callClaude(prompt) {
-    const res = await fetch("/api/chat", {
+    const res = await fetch("https://writing-coach-590642429690.us-east1.run.app", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ prompt })
